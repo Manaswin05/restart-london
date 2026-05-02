@@ -4,18 +4,14 @@
 services:
   - type: web
     name: restart-london
-    env: python
+    env: node
     region: oregon
     plan: free
     buildCommand: |
-      # Install Python dependencies
+      npm install && \
+      npm run build && \
       pip install -r backend/requirements.txt
-      # Install Node dependencies and build frontend
-      npm install
-      npm run build
     startCommand: python backend/app.py
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.0
-      - key: NODE_VERSION
-        value: 18.17.0
