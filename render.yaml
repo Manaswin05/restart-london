@@ -1,17 +1,10 @@
 # Render Blueprint for RESTART London
-# This deploys both frontend and backend as one web service
+# This deploys both frontend and backend as one web service using Docker
 
 services:
   - type: web
     name: restart-london
-    env: node
+    env: docker
     region: oregon
     plan: free
-    buildCommand: |
-      npm install && \
-      npm run build && \
-      pip install -r backend/requirements.txt
-    startCommand: python backend/app.py
-    envVars:
-      - key: PYTHON_VERSION
-        value: 3.11.0
+    dockerfilePath: ./Dockerfile
