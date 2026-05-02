@@ -1,13 +1,13 @@
 # Multi-stage build for RESTART London
 # Stage 1: Build React frontend
-FROM node:18-alpine AS frontend-builder
+FROM node:20-alpine AS frontend-builder
 
 WORKDIR /app
 
 # Copy package files
-COPY package*.json ./
+COPY package.json ./
 
-# Install dependencies
+# Install dependencies (clean install, no lock file to avoid native binding issues)
 RUN npm install
 
 # Copy all source files needed for build
