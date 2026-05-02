@@ -1,0 +1,10 @@
+# Files to ignore during Vercel deployment
+backend/
+node_modules/
+.env
+.env.local
+*.log
+.DS_Store
+fashion_dataset/
+*.h5
+*.pkl

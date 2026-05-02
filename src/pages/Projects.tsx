@@ -1,0 +1,94 @@
+import React from 'react';
+import { motion } from 'motion/react';
+
+const projects = [
+  { 
+    id: 1, 
+    title: "SYNERGY TECH", 
+    category: "Software / Community Platform", 
+    image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80&w=2000",
+    location: "Global / Remote"
+  },
+  { 
+    id: 2, 
+    title: "VELOCITY WEAR", 
+    category: "Fashion / Streetwear", 
+    image: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&q=80&w=2000",
+    location: "London / Leeds"
+  },
+  { 
+    id: 3, 
+    title: "NEO-HERITAGE", 
+    category: "Lifestyle / Home", 
+    image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=2000",
+    location: "East London"
+  },
+  { 
+    id: 4, 
+    title: "DIGITAL PULSE", 
+    category: "Marketing / Content Agency", 
+    image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&q=80&w=2000",
+    location: "Global"
+  }
+];
+
+export const Projects: React.FC = () => {
+  return (
+    <div className="pt-32 pb-24 px-6 max-w-7xl mx-auto min-h-screen transition-colors duration-300">
+      <header className="mb-24">
+        <h1 className="text-6xl md:text-9xl font-serif tracking-tighter mb-8 italic uppercase text-white">Brands.</h1>
+        <div className="flex flex-col md:flex-row justify-between items-end gap-12">
+          <p className="max-w-xl text-xl font-serif text-zinc-400 leading-relaxed italic transition-colors">
+            Building a portfolio of impact-driven brands that challenge the status quo in industry and culture.
+          </p>
+          <div className="flex gap-4 text-[10px] uppercase tracking-widest font-bold">
+            <button className="border-b-2 border-white pb-1 text-white">All Brands</button>
+            <button className="text-zinc-400 hover:text-white transition-colors">Tech</button>
+            <button className="text-zinc-400 hover:text-white transition-colors">Fashion</button>
+            <button className="text-zinc-400 hover:text-white transition-colors">Community</button>
+          </div>
+        </div>
+      </header>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+        {projects.map((project, index) => (
+          <motion.div 
+            key={project.id}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: index * 0.1 }}
+            viewport={{ once: true }}
+            className="group cursor-pointer"
+          >
+            <div className="relative aspect-video overflow-hidden mb-6 bg-zinc-900">
+              <img 
+                src={project.image} 
+                alt={project.title} 
+                className="w-full h-full object-cover grayscale transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
+                referrerPolicy="no-referrer"
+              />
+              <div className="absolute top-6 right-6 w-12 h-12 bg-zinc-800 text-white flex items-center justify-center rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M7 17l10-10M17 17V7H7" />
+                </svg>
+              </div>
+            </div>
+            <div className="flex justify-between items-start border-t border-zinc-800 pt-4 transition-colors">
+              <div>
+                <h3 className="text-2xl font-serif tracking-tight mb-1 group-hover:text-zinc-400 transition-all uppercase text-white">{project.title}</h3>
+                <p className="text-xs uppercase tracking-widest font-bold text-zinc-500">{project.category}</p>
+              </div>
+              <p className="text-xs uppercase tracking-widest text-zinc-600 font-medium">{project.location}</p>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+
+      <div className="mt-32 text-center p-24 bg-zinc-800 text-white transition-colors">
+        <h2 className="text-4xl md:text-5xl font-serif mb-8 italic">Have a vision for a brand?</h2>
+        <p className="text-zinc-400 mb-12 max-w-md mx-auto">We are always looking for visionary founders and creative collaborators.</p>
+        <button className="bg-white text-black px-12 py-4 text-xs uppercase tracking-widest font-bold hover:bg-zinc-200 transition-all">Start a Conversation</button>
+      </div>
+    </div>
+  );
+};

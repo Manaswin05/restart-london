@@ -1,0 +1,21 @@
+# Render Blueprint for RESTART London
+# This deploys both frontend and backend as one web service
+
+services:
+  - type: web
+    name: restart-london
+    env: python
+    region: oregon
+    plan: free
+    buildCommand: |
+      # Install Python dependencies
+      pip install -r backend/requirements.txt
+      # Install Node dependencies and build frontend
+      npm install
+      npm run build
+    startCommand: python backend/app.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: NODE_VERSION
+        value: 18.17.0

@@ -1,0 +1,17 @@
+# Core dependencies
+Flask==3.1.0
+Flask-CORS==5.0.0
+opencv-python-headless==4.10.0.84
+numpy==1.26.4
+Pillow==10.4.0
+
+# Machine Learning (for training)
+tensorflow==2.15.0
+# OR use tensorflow-macos==2.15.0 for Mac M1/M2
+matplotlib==3.8.2
+scikit-learn==1.4.0
+
+# Optional: For data collection
+# beautifulsoup4==4.12.3
+# selenium==4.16.0
+# requests==2.31.0

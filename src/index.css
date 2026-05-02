@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-serif: "Newsreader", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+
+  --color-black: #000000;
+  --color-white: #FFFFFF;
+  --color-zinc-950: #09090b;
+  --color-zinc-900: #18181b;
+  --color-zinc-800: #27272a;
+  --color-zinc-700: #3f3f46;
+  --color-zinc-600: #52525b;
+  --color-zinc-500: #71717a;
+  --color-zinc-400: #a1a1aa;
+  --color-zinc-300: #d4d4d8;
+  --color-zinc-200: #e4e4e7;
+  --color-zinc-100: #f4f4f5;
+  --color-zinc-50: #fafafa;
+  --color-restart-red: #ea2127;
+}
+
+@layer base {
+  html {
+    font-size: 95%;
+  }
+
+  body {
+    @apply bg-black text-white font-sans antialiased selection:bg-white selection:text-black transition-colors duration-300;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+/* Custom styles for the architectural look */
+.arch-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem;
+}
+
+.bento-card {
+  @apply border border-zinc-800 p-8 flex flex-col justify-between transition-all duration-500 hover:bg-zinc-900/50 hover:border-zinc-500 hover:-translate-y-1 shadow-2xl shadow-black/50;
+}
+
+.inverted-btn {
+  @apply border border-white px-6 py-2 transition-all duration-300 hover:bg-white hover:text-black;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Page transitions smoothing */
+.page-container {
+  @apply min-h-screen w-full;
+}
