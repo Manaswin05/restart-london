@@ -10,31 +10,29 @@ COPY package*.json ./
 # Install dependencies
 RUN npm install
 
-# Copy source
+# Copy all source files needed for build
 COPY src ./src
-COPY public ./public
-COPY index.html vite.config.ts tsconfig.json tailwind.config.js postcss.config.js ./
+COPY index.html ./
+COPY vite.config.ts ./
+COPY tsconfig.json ./
+COPY metadata.json ./
 
 # Build frontend
 RUN npm run build
 
-# Stage 2: Runtime with Python and Node
+# Stage 2: Runtime with Python
 FROM python:3.11-slim
 
 WORKDIR /app
-
-# Install Node.js
-RUN apt-get update && apt-get install -y nodejs npm && rm -rf /var/lib/apt/lists/*
 
 # Copy built frontend from stage 1
 COPY --from=frontend-builder /app/dist ./dist
 
 # Copy backend
 COPY backend ./backend
-COPY backend/requirements.txt ./
 
 # Install Python dependencies
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r backend/requirements.txt
 
 # Expose port
 EXPOSE 5000
