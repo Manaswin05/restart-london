@@ -6,7 +6,8 @@ import { Footer } from './components/Footer';
 import { Home } from './pages/Home';
 import { Mission } from './pages/Mission';
 import { Projects } from './pages/Projects';
-import { Internship } from './pages/Internship';
+import { Community } from './pages/Community';
+import { Social } from './pages/Social';
 import { FashionAnalyst } from './components/FashionAnalyst';
 import { ThemeProvider } from './components/ThemeContext';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
@@ -66,7 +67,7 @@ const AnimatedRoutes = () => {
             } 
           />
           <Route 
-            path="/internship" 
+            path="/community" 
             element={
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -74,7 +75,7 @@ const AnimatedRoutes = () => {
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.5, ease: "easeInOut" }}
               >
-                <Internship />
+                <Community />
               </motion.div>
             } 
           />
@@ -88,6 +89,19 @@ const AnimatedRoutes = () => {
                 transition={{ duration: 0.5, ease: "easeInOut" }}
               >
                 <FashionAnalyst />
+              </motion.div>
+            } 
+          />
+          <Route 
+            path="/social" 
+            element={
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 20 }}
+                transition={{ duration: 0.5, ease: "easeInOut" }}
+              >
+                <Social />
               </motion.div>
             } 
           />

@@ -20,16 +20,16 @@ export const Footer: React.FC = () => {
              <ul className="space-y-4 text-sm font-medium text-zinc-300">
                <li><Link to="/mission" className="hover:text-white transition-colors">Mission</Link></li>
                <li><Link to="/brands" className="hover:text-white transition-colors">Brands</Link></li>
-               <li><Link to="/internship" className="hover:text-white transition-colors">Internship</Link></li>
+               <li><Link to="/community" className="hover:text-white transition-colors">Community</Link></li>
              </ul>
           </div>
 
           <div>
              <h4 className="text-xs uppercase tracking-widest font-bold mb-8 text-white">Connect</h4>
              <ul className="space-y-4 text-sm font-medium text-zinc-300">
-               <li><a href="https://instagram.com/restartldn" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Instagram</a></li>
-               <li><a href="https://linkedin.com/company/restartldn" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">LinkedIn</a></li>
-               <li><a href="#" className="hover:text-white transition-colors">Newsletter</a></li>
+               <li><Link to="/social" className="hover:text-white transition-colors">Social</Link></li>
+               <li><a href="https://www.instagram.com/restartldn" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Instagram</a></li>
+               <li><a href="https://uk.linkedin.com/company/restart-london" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">LinkedIn</a></li>
              </ul>
           </div>
 

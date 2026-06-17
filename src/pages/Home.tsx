@@ -76,10 +76,10 @@ export const Home: React.FC = () => {
              <div className="flex flex-col h-full justify-between">
               <Sparkles size={48} className="text-white" />
               <div>
-                <h2 className="text-5xl md:text-6xl mb-6 leading-none">RESTART Interns</h2>
-                <p className="text-zinc-300 max-w-lg text-lg">We're actively hiring for Content, Marketing, Tech, and Design. Be part of the mission from Leeds to the world.</p>
-                <Link to="/internship" className="mt-8 inline-block border-2 border-white px-8 py-3 text-xs uppercase tracking-widest font-bold hover:bg-white hover:text-black transition-all">
-                  Join the March 2026 Cohort
+                <h2 className="text-5xl md:text-6xl mb-6 leading-none">Community</h2>
+                <p className="text-zinc-300 max-w-lg text-lg">A space for creators, builders, and visionaries to connect, collaborate, and grow together. Coming soon.</p>
+                <Link to="/community" className="mt-8 inline-block border-2 border-white px-8 py-3 text-xs uppercase tracking-widest font-bold hover:bg-white hover:text-black transition-all">
+                  Learn More
                 </Link>
               </div>
             </div>
@@ -99,7 +99,7 @@ export const Home: React.FC = () => {
             "Restart London is more than a platform; it's a movement to bridge the gap between creative ambition and commercial success."
           </blockquote>
           <cite className="font-sans text-sm uppercase tracking-[0.2em] not-italic font-bold text-white border-b-2 border-zinc-500 pb-2">
-            Astitva Mahavir Singh, Founder
+            <a href="https://www.instagram.com/astitvamahavirsingh" target="_blank" rel="noopener noreferrer" className="hover:opacity-70 transition-opacity">Astitva Mahavir Singh</a>, Founder
           </cite>
         </motion.div>
       </section>
