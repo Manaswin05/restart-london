@@ -21,7 +21,7 @@ export const Mission: React.FC = () => {
             <span className="text-xs uppercase tracking-widest font-bold mb-6 block text-zinc-500">Our Mission</span>
             <h1 className="text-6xl md:text-8xl font-serif tracking-tighter mb-12 uppercase text-white">Restarting the Creative Economy.</h1>
             <p className="text-xl text-zinc-400 leading-relaxed font-serif italic max-w-lg mb-12 transition-colors">
-              Restart London is a community-first organization founded by Astitva Mahavir Singh. We bridge the gap between niche creativity and commercial scalability across Tech, Fashion, and Brand Building.
+              Restart London is a community-first organization founded by <a href="https://www.instagram.com/astitvamahavirsingh" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-white transition-colors">Astitva Mahavir Singh</a>. We bridge the gap between niche creativity and commercial scalability across Tech, Fashion, and Brand Building.
             </p>
             <div className="space-y-8">
                 <div className="border-l-2 border-zinc-500 pl-8">
