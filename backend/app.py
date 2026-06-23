@@ -9,12 +9,95 @@ import os
 import random
 import cv2
 import numpy as np
+from datetime import datetime, timezone
 from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 from PIL import Image
+from dotenv import load_dotenv
+from pymongo import MongoClient
+from pymongo.errors import ConnectionFailure, OperationFailure
+
+# Load environment variables from .env file
+load_dotenv(os.path.join(os.path.dirname(__file__), '..', '.env'))
 
 app = Flask(__name__, static_folder='../dist', static_url_path='')
 CORS(app)
+
+# ──────────────────────────────────────────────
+# MongoDB connection
+# ──────────────────────────────────────────────
+_mongo_client = None
+_db = None
+
+def get_db():
+    """Return the MongoDB database, initialising the client on first call."""
+    global _mongo_client, _db
+    if _db is not None:
+        return _db
+
+    # Build the URI — interpolate password if the placeholder pattern is used
+    mongo_uri = os.environ.get('MONGO_URI', '')
+    mongo_password = os.environ.get('MONGO_PASSWORD', '')
+
+    if '${MONGO_PASSWORD}' in mongo_uri and mongo_password:
+        mongo_uri = mongo_uri.replace('${MONGO_PASSWORD}', mongo_password)
+
+    if not mongo_uri:
+        print('[WARN] MONGO_URI not set — database logging is disabled.')
+        return None
+
+    try:
+        _mongo_client = MongoClient(mongo_uri, serverSelectionTimeoutMS=5000)
+        # Ping to verify connection
+        _mongo_client.admin.command('ping')
+        _db = _mongo_client['restart_london']
+        print('[INFO] MongoDB connected successfully.')
+    except (ConnectionFailure, OperationFailure) as exc:
+        print(f'[WARN] MongoDB connection failed: {exc} — logging disabled.')
+        _db = None
+
+    return _db
+
+
+def log_analysis(input_data: dict, output_data: dict, error: str = None):
+    """
+    Persist one camera analysis record to MongoDB.
+
+    Collection: fashion_analyses
+    Document shape:
+        {
+          timestamp:       ISODate,
+          input: {
+            image_size_bytes: int,
+            image_mime:       str,     # "image/jpeg" etc.
+            face_detected:    bool,
+          },
+          output: {
+            success:          bool,
+            type:             str,
+            color:            str,
+            confidence_score: int | None,
+            seasonal_season:  str | None,
+          },
+          error:            str | None,
+        }
+    """
+    db = get_db()
+    if db is None:
+        return
+
+    record = {
+        'timestamp': datetime.now(timezone.utc),
+        'input': input_data,
+        'output': output_data,
+        'error': error,
+    }
+
+    try:
+        db['fashion_analyses'].insert_one(record)
+        print(f"[INFO] Analysis logged to MongoDB (id={record.get('_id')})")
+    except Exception as exc:
+        print(f'[WARN] Failed to log to MongoDB: {exc}')
 
 # Load Haar cascade for face detection
 face_cascade = cv2.CascadeClassifier(
@@ -297,18 +380,43 @@ def detect_face(image: np.ndarray) -> bool:
 @app.route("/api/analyze-fashion", methods=["POST"])
 def analyze_fashion():
     """Analyze uploaded image and return fashion recommendations."""
+    input_log = {}
+    output_log = {}
+
     try:
         data = request.get_json()
         if not data or "image" not in data:
             return jsonify({"error": "No image provided"}), 400
 
+        # ── Input metadata ────────────────────────────────────────────
+        raw_image_str = data["image"]
+        # Detect MIME type from data-URI prefix, e.g. "data:image/jpeg;base64,..."
+        mime_type = "image/jpeg"
+        if raw_image_str.startswith("data:"):
+            header = raw_image_str.split(";")[0]          # "data:image/jpeg"
+            mime_type = header.split(":", 1)[1]            # "image/jpeg"
+
+        # Size in bytes of the base64 payload (approximate raw size)
+        b64_payload = raw_image_str.split(",", 1)[-1] if "," in raw_image_str else raw_image_str
+        image_size_bytes = len(b64_payload) * 3 // 4      # base64 → approx byte count
+
+        input_log = {
+            "image_size_bytes": image_size_bytes,
+            "image_mime": mime_type,
+            "face_detected": False,          # will be updated below
+        }
+
         # Decode image
-        image = decode_base64_image(data["image"])
+        image = decode_base64_image(raw_image_str)
         print(f"[INFO] Image decoded: {image.shape}")
 
         # Detect face
         has_face = detect_face(image)
+        input_log["face_detected"] = has_face
+
         if not has_face:
+            output_log = {"success": False}
+            log_analysis(input_log, output_log, error="No face detected")
             return jsonify({
                 "error": "No face detected. Please ensure your face is clearly visible."
             }), 400
@@ -321,6 +429,17 @@ def analyze_fashion():
         
         print(f"[INFO] Selected style: {recommendation['type']}")
 
+        # ── Output metadata ───────────────────────────────────────────
+        output_log = {
+            "success": True,
+            "type": recommendation.get("type"),
+            "color": recommendation.get("color"),
+            "confidence_score": recommendation.get("confidenceScore"),
+            "seasonal_season": (recommendation.get("seasonalPalette") or {}).get("season"),
+        }
+
+        log_analysis(input_log, output_log)
+
         response = {
             "success": True,
             **recommendation
@@ -332,17 +451,21 @@ def analyze_fashion():
         print(f"[ERROR] {str(e)}")
         import traceback
         traceback.print_exc()
+        log_analysis(input_log, output_log, error=str(e))
         return jsonify({"error": f"Analysis failed: {str(e)}"}), 500
 
 
 @app.route("/api/health", methods=["GET"])
 def health():
     """Health check endpoint."""
+    db = get_db()
+    mongo_status = "connected" if db is not None else "disconnected"
     return jsonify({
         "status": "ok",
         "service": "RESTART Fashion Analyzer",
         "opencv_version": cv2.__version__,
-        "mode": "dictionary-based (placeholder for trained model)"
+        "mode": "dictionary-based (placeholder for trained model)",
+        "mongodb": mongo_status,
     })
 
 
@@ -376,6 +499,11 @@ if __name__ == "__main__":
     print("=" * 60)
     print("\n[INFO] Currently using random selection from 5 fashion styles")
     print("       Train your model and replace with app_with_model.py later")
+    # Eagerly init MongoDB so connection issues surface at startup
+    db = get_db()
+    if db is not None:
+        count = db['fashion_analyses'].count_documents({})
+        print(f"[INFO] MongoDB ready — {count} analysis record(s) stored so far")
     print("=" * 60)
     
     try:
