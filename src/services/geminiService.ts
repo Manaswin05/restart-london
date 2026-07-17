@@ -48,7 +48,7 @@ export const analyzeFashion = async (
               },
             },
             {
-              text: `You are the lead fashion director at RESTART London — a forward-thinking London fashion brand that fuses cultural heritage with contemporary design. Your job is to look at this person and give them a precise, personalised fashion recommendation.
+              text: `You are the lead fashion director at REFRESH — a forward-thinking fashion brand that fuses cultural heritage with contemporary design. Your job is to look at this person and give them a precise, personalised fashion recommendation.
 
 Analyse the person carefully:
 - Skin tone and undertone (warm / cool / neutral)
@@ -77,7 +77,7 @@ Based on this, deliver:
 
 9. CONFIDENCE SCORE — 75–98 based on image quality and how clearly you can read their features.
 
-Be direct, specific, and fashion-forward. This is RESTART London — not a generic style quiz.`,
+Be direct, specific, and fashion-forward. This is REFRESH — not a generic style quiz.`,
             },
           ],
         },

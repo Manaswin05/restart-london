@@ -4,7 +4,7 @@ import { motion } from 'motion/react';
 export const Mission: React.FC = () => {
   const steps = [
     { title: "Incubation", description: "Identifying creative potential and raw talent that aligns with our core values of Tech and Fashion." },
-    { title: "Strategic Design", description: "Building robust brand identities that resonate with a global audience while staying true to the London spirit." },
+    { title: "Strategic Design", description: "Building robust brand identities that resonate with a global audience while staying true to our creative spirit." },
     { title: "Tech Integration", description: "Deploying custom digital solutions to streamline operations and maximize community reach." },
     { title: "Community Launch", description: "Activating brands through strategic partnerships and immersive community experiences." }
   ];
@@ -19,9 +19,9 @@ export const Mission: React.FC = () => {
             transition={{ duration: 0.6 }}
           >
             <span className="text-xs uppercase tracking-widest font-bold mb-6 block text-zinc-500">Our Mission</span>
-            <h1 className="text-6xl md:text-8xl font-serif tracking-tighter mb-12 uppercase text-white">Restarting the Creative Economy.</h1>
+            <h1 className="text-6xl md:text-8xl font-serif tracking-tighter mb-12 uppercase text-white">Refreshing the Creative Economy.</h1>
             <p className="text-xl text-zinc-400 leading-relaxed font-serif italic max-w-lg mb-12 transition-colors">
-              Restart London is a community-first organization founded by <a href="https://www.instagram.com/astitvamahavirsingh" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-white transition-colors">Astitva Mahavir Singh</a>. We bridge the gap between niche creativity and commercial scalability across Tech, Fashion, and Brand Building.
+              REFRESH is a community-first platform built by <a href="https://www.linkedin.com/in/manaswin-sripatnala/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-white transition-colors">Manaswin Sripatnala</a>. We bridge the gap between niche creativity and commercial scalability across Tech, Fashion, and Brand Building.
             </p>
             <div className="space-y-8">
                 <div className="border-l-2 border-zinc-500 pl-8">
@@ -30,7 +30,7 @@ export const Mission: React.FC = () => {
                 </div>
                 <div className="border-l-2 border-white pl-8 transition-colors">
                   <h3 className="text-xl font-bold mb-2 text-zinc-200">Innovation Lab</h3>
-                  <p className="text-zinc-400 transition-colors">From Leeds to London, we leverage the latest in technology to give creators the tools they need to succeed.</p>
+                  <p className="text-zinc-400 transition-colors">We leverage the latest in technology to give creators the tools they need to succeed.</p>
                 </div>
             </div>
           </motion.div>

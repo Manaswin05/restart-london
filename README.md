@@ -1,13 +1,6 @@
-# RESTART London
+# REFRESH
 
 AI-powered fashion platform delivering personalized style recommendations, color analysis, and outfit curation.
-
-<div align="center">
-  <img width="1200" height="475" alt="RESTART London Banner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-
-### Discover your signature style with AI
-
-</div>
 
 ---
 
@@ -42,11 +35,7 @@ Identify your unique style identity:
 
 ### 🏷️ Brand Discovery
 
-Explore curated fashion brands and collections from the RESTART London ecosystem.
-
-### 🎓 Internship Program
-
-Apply for the March 2026 internship cohort and work on AI + fashion innovation.
+Explore curated fashion brands and collections from the REFRESH ecosystem.
 
 ---
 
@@ -67,7 +56,7 @@ Make sure you have installed:
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/Manaswin05/restart-london.git
 cd restart-london
 ```
 
@@ -196,7 +185,7 @@ Optional advanced setup:
 # 📁 Project Structure
 
 ```bash
-restart-london/
+refresh/
 │
 ├── src/                         # React frontend
 │   ├── components/              # Reusable UI components
@@ -214,7 +203,6 @@ restart-london/
 │   └── health.py                # Health check
 │
 ├── public/                      # Static assets
-├── vercel.json                  # Vercel configuration
 └── README.md
 ```
 
@@ -368,10 +356,12 @@ This project is licensed under the MIT License.
 
 <div align="center">
 
-### RESTART London
+### REFRESH
 
 AI × Fashion × Identity
 
 Built with React, Flask, and Machine Learning.
+
+[GitHub](https://github.com/Manaswin05) · [LinkedIn](https://www.linkedin.com/in/manaswin-sripatnala/)
 
 </div>

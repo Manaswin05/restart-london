@@ -12,6 +12,12 @@ const navLinks = [
   { to: '/social', label: 'Social' },
 ];
 
+const CrescentMoonLogo = () => (
+  <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className="transition-transform duration-300 hover:rotate-12">
+    <path d="M38 6C24.745 6 14 16.745 14 30s10.745 24 24 24c4.97 0 9.6-1.51 13.44-4.1C45.6 54.56 38.12 58 30 58 16.745 58 6 47.255 6 34S16.745 10 30 10c8.12 0 15.6 3.44 21.44 8.1C47.6 7.51 42.97 6 38 6z" fill="white"/>
+  </svg>
+);
+
 export const Navbar: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -25,18 +31,10 @@ export const Navbar: React.FC = () => {
       <nav className="fixed top-0 left-0 w-full z-50 bg-black/80 backdrop-blur-sm border-b border-zinc-800 transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <NavLink to="/" className="flex items-center gap-3">
-            <img 
-              src="/logo.png" 
-              alt="RESTART LONDON" 
-              className="h-10 md:h-12 w-auto object-contain transition-all duration-300 invert"
-              onError={(e) => {
-                (e.target as HTMLImageElement).style.display = 'none';
-                (e.target as HTMLImageElement).nextElementSibling?.classList.remove('hidden');
-              }}
-            />
-            <div className="hidden text-2xl font-serif tracking-tighter flex items-center gap-2 text-white">
-              <span className="font-bold">R<span className="text-restart-red">E</span>START</span> LONDON
-            </div>
+            <CrescentMoonLogo />
+            <span className="text-2xl font-serif tracking-tighter text-white font-bold uppercase">
+              RE<span className="text-refresh-accent">F</span>RESH
+            </span>
           </NavLink>
           
           <div className="hidden md:flex items-center gap-12 font-sans text-xs uppercase tracking-widest font-semibold text-zinc-300">
@@ -137,7 +135,9 @@ export const Navbar: React.FC = () => {
                   transition={{ delay: 0.1 + navLinks.length * 0.05, duration: 0.3 }}
                 >
                   <a
-                    href="mailto:hello@restartlondon.com"
+                    href="https://www.linkedin.com/in/manaswin-sripatnala/"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     onClick={closeMenu}
                     className="flex items-center px-8 py-5 text-[15px] tracking-wide text-zinc-500 hover:text-black hover:bg-zinc-50 transition-colors"
                   >
@@ -149,8 +149,8 @@ export const Navbar: React.FC = () => {
               {/* Bottom section */}
               <div className="px-8 py-6 border-t border-zinc-200 space-y-3">
                 <div className="flex gap-6 text-[10px] uppercase tracking-widest font-bold text-zinc-400">
-                  <a href="https://www.instagram.com/restartldn" target="_blank" rel="noopener noreferrer" className="hover:text-black transition-colors">Instagram</a>
-                  <a href="https://uk.linkedin.com/company/restart-london" target="_blank" rel="noopener noreferrer" className="hover:text-black transition-colors">LinkedIn</a>
+                  <a href="https://github.com/Manaswin05" target="_blank" rel="noopener noreferrer" className="hover:text-black transition-colors">GitHub</a>
+                  <a href="https://www.linkedin.com/in/manaswin-sripatnala/" target="_blank" rel="noopener noreferrer" className="hover:text-black transition-colors">LinkedIn</a>
                 </div>
               </div>
             </motion.div>

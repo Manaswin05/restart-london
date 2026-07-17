@@ -1,31 +1,23 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Instagram, Linkedin, ArrowUpRight, User } from 'lucide-react';
+import { Linkedin, ArrowUpRight, Github } from 'lucide-react';
 
 const socials = [
   {
-    name: 'Instagram',
-    handle: '@restartldn',
-    url: 'https://www.instagram.com/restartldn',
-    icon: Instagram,
-    description: 'Behind-the-scenes, drops, and the culture we\'re building.',
-    gradient: 'from-pink-600 via-purple-600 to-orange-500',
+    name: 'GitHub',
+    handle: '@Manaswin05',
+    url: 'https://github.com/Manaswin05',
+    icon: Github,
+    description: 'Open-source projects, experiments, and the code behind our vision.',
+    gradient: 'from-zinc-700 via-zinc-600 to-zinc-500',
   },
   {
     name: 'LinkedIn',
-    handle: 'Restart London',
-    url: 'https://uk.linkedin.com/company/restart-london',
+    handle: 'Manaswin Sripatnala',
+    url: 'https://www.linkedin.com/in/manaswin-sripatnala/',
     icon: Linkedin,
-    description: 'Our professional journey — updates, milestones, and opportunities.',
+    description: 'Professional journey — updates, milestones, and opportunities to connect.',
     gradient: 'from-blue-700 to-blue-500',
-  },
-  {
-    name: 'Founder',
-    handle: '@astitvamahavirsingh',
-    url: 'https://www.instagram.com/astitvamahavirsingh',
-    icon: Instagram,
-    description: 'Follow the founder — Astitva Mahavir Singh. The vision behind Restart London.',
-    gradient: 'from-amber-600 via-rose-500 to-fuchsia-600',
   },
 ];
 
@@ -59,7 +51,7 @@ export const Social: React.FC = () => {
           className="max-w-xs pt-12 self-end"
         >
           <p className="text-zinc-400 uppercase text-[10px] tracking-[0.2em] leading-loose font-bold transition-colors">
-            We share our journey in real time. Follow us on socials to stay in the loop with everything Restart London.
+            We share our journey in real time. Follow us on GitHub and LinkedIn to stay in the loop with everything REFRESH.
           </p>
         </motion.div>
       </section>
@@ -122,7 +114,7 @@ export const Social: React.FC = () => {
             Want to collaborate or just say hi?
           </h2>
           <p className="text-zinc-400 italic leading-relaxed">
-            Reach out at hello@restartlondon.com — we'd love to hear from you.
+            Connect with me on <a href="https://www.linkedin.com/in/manaswin-sripatnala/" target="_blank" rel="noopener noreferrer" className="underline hover:text-white transition-colors">LinkedIn</a> — I'd love to hear from you.
           </p>
         </motion.div>
       </section>

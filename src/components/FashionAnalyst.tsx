@@ -223,9 +223,9 @@ export const FashionAnalyst: React.FC = () => {
       <div className="text-center mb-16 px-6 pt-12">
         <motion.p
           initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
-          className="font-sans font-bold text-[10px] uppercase mb-4 tracking-[0.4em] text-restart-red"
+          className="font-sans font-bold text-[10px] uppercase mb-4 tracking-[0.4em] text-refresh-accent"
         >
-          {recommendation ? 'Profile Complete' : 'RESTART London · Fashion Intelligence'}
+          {recommendation ? 'Profile Complete' : 'REFRESH · Fashion Intelligence'}
         </motion.p>
         <motion.h1
           initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
@@ -396,7 +396,7 @@ export const FashionAnalyst: React.FC = () => {
                   className="h-full flex flex-col items-center justify-center py-32 border-2 border-dashed border-zinc-900 rounded-[40px]">
                   <Sparkles size={56} className="text-zinc-900 mb-6" />
                   <p className="text-zinc-600 uppercase tracking-widest text-[10px] font-bold text-center px-12 max-w-sm">
-                    Upload or capture a portrait to get your personalised RESTART colour and fashion profile.
+                    Upload or capture a portrait to get your personalised REFRESH colour and fashion profile.
                   </p>
                 </motion.div>
               )}
@@ -432,7 +432,7 @@ export const FashionAnalyst: React.FC = () => {
                           Your Fashion Archetype
                         </p>
                         <div className="flex items-center gap-3">
-                          <Check className="text-restart-red flex-shrink-0" size={20} />
+                          <Check className="text-refresh-accent flex-shrink-0" size={20} />
                           <h2 className="text-4xl md:text-5xl font-serif italic text-white uppercase tracking-tighter">
                             {recommendation.type}
                           </h2>
@@ -441,7 +441,7 @@ export const FashionAnalyst: React.FC = () => {
                       {recommendation.confidenceScore && (
                         <div className="text-right flex-shrink-0 ml-4">
                           <p className="font-sans font-bold text-[9px] text-zinc-600 uppercase tracking-widest mb-1">Match</p>
-                          <span className="font-serif italic text-4xl text-restart-red">{recommendation.confidenceScore}%</span>
+                          <span className="font-serif italic text-4xl text-refresh-accent">{recommendation.confidenceScore}%</span>
                         </div>
                       )}
                     </div>
@@ -506,7 +506,7 @@ export const FashionAnalyst: React.FC = () => {
                             <div className="grid grid-cols-2 gap-4">
                               {recommendation.fabricRecommendations.map((fab, i) => (
                                 <div key={i} className="flex items-center gap-3 p-4 bg-zinc-900 rounded-xl border border-zinc-800">
-                                  <div className="w-2 h-2 rounded-full bg-restart-red flex-shrink-0" />
+                                  <div className="w-2 h-2 rounded-full bg-refresh-accent flex-shrink-0" />
                                   <span className="font-sans text-sm text-zinc-300 font-medium">{fab}</span>
                                 </div>
                               ))}
@@ -535,7 +535,7 @@ export const FashionAnalyst: React.FC = () => {
                                   <div className="space-y-2">
                                     {outfit.items.map((item, j) => (
                                       <div key={j} className="flex items-center gap-3 text-zinc-400 text-sm font-serif italic">
-                                        <ChevronRight size={12} className="text-restart-red flex-shrink-0" /> {item}
+                                        <ChevronRight size={12} className="text-refresh-accent flex-shrink-0" /> {item}
                                       </div>
                                     ))}
                                   </div>
