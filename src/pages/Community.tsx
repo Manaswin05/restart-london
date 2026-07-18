@@ -23,7 +23,7 @@ export const Community: React.FC = () => {
           className="space-y-6"
         >
           <span className="text-xs uppercase tracking-widest font-bold text-zinc-500 block">
-            Restart London
+            REFRESH
           </span>
           <h1 className="text-4xl sm:text-6xl md:text-8xl font-serif tracking-tighter leading-none uppercase text-white">
             Community
@@ -62,8 +62,8 @@ export const Community: React.FC = () => {
           transition={{ duration: 0.8, delay: 1 }}
           className="flex justify-center gap-8 text-[10px] uppercase tracking-widest font-bold text-zinc-600"
         >
-          <a href="https://www.instagram.com/restartldn" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Instagram</a>
-          <a href="https://uk.linkedin.com/company/restart-london" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">LinkedIn</a>
+          <a href="https://github.com/Manaswin05" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">GitHub</a>
+          <a href="https://www.linkedin.com/in/manaswin-sripatnala/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">LinkedIn</a>
         </motion.div>
       </section>
     </div>

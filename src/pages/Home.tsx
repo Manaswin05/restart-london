@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, ShoppingBag, Users, Code, Sparkles, Instagram } from 'lucide-react';
+import { ArrowRight, ShoppingBag, Users, Code, Sparkles, Github } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export const Home: React.FC = () => {
@@ -14,7 +14,7 @@ export const Home: React.FC = () => {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="max-w-5xl text-center z-10"
         >
-          <h1 className="text-[clamp(3rem,10vw,12rem)] font-serif leading-[0.8] tracking-tight mb-8 uppercase text-white px-[10px] break-words">R<span className="text-restart-red">E</span>START <br /> LONDON</h1>
+          <h1 className="text-[clamp(3rem,10vw,12rem)] font-serif leading-[0.8] tracking-tight mb-8 uppercase text-white px-[10px] break-words">RE<span className="text-refresh-accent">F</span>RESH</h1>
           <p className="text-xl md:text-3xl font-serif italic text-zinc-400 mb-12 max-w-3xl mx-auto leading-relaxed transition-colors">
             Building the brands of tomorrow through the intersection of Tech, Fashion, and Community.
           </p>
@@ -22,9 +22,9 @@ export const Home: React.FC = () => {
             <Link to="/brands" className="bg-white text-black px-10 py-5 text-sm uppercase tracking-widest font-bold hover:bg-zinc-200 transition-colors flex items-center gap-2">
               Our Brands <ArrowRight size={16} />
             </Link>
-            <div className="flex items-center gap-2 font-sans text-sm uppercase tracking-widest font-bold text-white opacity-60">
-              <Instagram size={18} /> Join the Community
-            </div>
+            <a href="https://github.com/Manaswin05" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 font-sans text-sm uppercase tracking-widest font-bold text-white opacity-60 hover:opacity-100 transition-opacity">
+              <Github size={18} /> View on GitHub
+            </a>
           </div>
         </motion.div>
         
@@ -67,7 +67,7 @@ export const Home: React.FC = () => {
               <Users size={48} className="text-white" />
               <div>
                 <h2 className="text-3xl font-serif mb-4">Deeply Rooted</h2>
-                <p className="text-zinc-400">Founded by Astitva Mahavir Singh to empower a new generation of creators.</p>
+                <p className="text-zinc-400">Built to empower a new generation of creators and visionaries.</p>
               </div>
             </div>
           </div>
@@ -96,10 +96,10 @@ export const Home: React.FC = () => {
         >
           <p className="text-xs uppercase tracking-[0.5em] mb-12 text-zinc-400 font-bold">The Vision</p>
           <blockquote className="text-4xl md:text-7xl font-serif italic mb-12 leading-tight tracking-tight text-white">
-            "Restart London is more than a platform; it's a movement to bridge the gap between creative ambition and commercial success."
+            "REFRESH is more than a platform; it's a movement to bridge the gap between creative ambition and commercial success."
           </blockquote>
           <cite className="font-sans text-sm uppercase tracking-[0.2em] not-italic font-bold text-white border-b-2 border-zinc-500 pb-2">
-            <a href="https://www.instagram.com/astitvamahavirsingh" target="_blank" rel="noopener noreferrer" className="hover:opacity-70 transition-opacity">Astitva Mahavir Singh</a>, Founder
+            <a href="https://www.linkedin.com/in/manaswin-sripatnala/" target="_blank" rel="noopener noreferrer" className="hover:opacity-70 transition-opacity">Manaswin Sripatnala</a>
           </cite>
         </motion.div>
       </section>
